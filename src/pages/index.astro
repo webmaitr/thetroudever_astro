@@ -6,7 +6,76 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Accueil">
-	<h1>Mon grand titre test</h1>
-	<h2>Titre secondaire test</h2>
-	<p>paragraphe test</p>
+	<div class="hero">
+		<h1>Demandez-moi de changer le monde</h1>
+	</div>
+
+	<p>&#x26A0; Le site est actuellement en refonte &#x26A0;</p>
+
+	<div class="main-container">
+	<section class="mission">
+	<h2>La SASU à mission <em>The trou de ver</em></h2>
+	<p>La raison d’être de la Société The trou de ver est de « contribuer à développer des systèmes éducatifs offrant à toutes et à tous des possibilités d’apprentissage de qualité tout au long de la vie, et à donner aux apprenants les moyens d’être des citoyens du monde créatifs et responsables ». </p>
+	<p>Pour réaliser cette raison d’être, la Société se donne pour objectifs de :</p> 
+	<ol>
+		<li>
+			<h3>Pédagogie & Inclusion</h3>
+			<p>Concevoir et déployer des expériences d'apprentissage innovantes (Learning Experience Design) garantissant l'acquisition de compétences durables et l'accessibilité du savoir au plus grand nombre, sans distinction de parcours.</p>
+		</li>
+		<li>
+			<h3>Numérique Responsable</h3>
+			<p>Développer des solutions numériques et des plateformes de web-learning suivant les principes de l'éco-conception et de l'accessibilité numérique (RGAA), afin de limiter l'empreinte environnementale et favoriser l'inclusion.</p>
+		</li>
+		<li>
+			<h3>Éthique de la Croissance</h3>
+			<p>Promouvoir et appliquer des pratiques de marketing responsable et de « growth hacking éthique », basées sur la transparence, le respect du consentement et la valeur réelle apportée à l'utilisateur.</p>
+		</li>
+		<li>
+			<h3>Accompagnement à la Transformation</h3>
+			<p>Guider ses clients et partenaires dans l'intégration de la responsabilité sociétale et de la mission éducative au cœur de leur modèle économique.</p>
+		</li>
+		<li>
+			<h3>Engagement Solidaire</h3>
+			<p>Soutenir des projets d'intérêt général ou des acteurs de l'économie sociale et solidaire par le biais du mécénat de compétences, afin de réduire la fracture éducative et numérique.</p>
+		</li>
+		<li>
+			<h3>Soutien à l’écosystème associatif Agropunk</h3>
+			<p>Contribuer activement au financement et au développement de l’association Agropunk, afin de soutenir ses actions en faveur de la génération de solutions et la mise en œuvre de solutions pour construire le développement durable en s’appuyant sur la construction de systèmes alimentaires durables.</p>
+		</li>
+	</ol>
+</section>
+<section class="cta">
+	<p>Être client de The trou de ver, c'est affirmer sa volonté de sortir le monde de ces crises qui n'en finissent plus.</p>
+	<a class="button-primary" href="https://buy.stripe.com/3cI8wO4X4bhyeJs7X4bwk00" target="_blank">Soutenir le projet &#8599;</a>
+</section>
+</div>
 </BaseLayout>
+
+<style>
+	@layer page {
+		
+		.hero + p {
+			text-align: center;
+		}
+		.mission {
+			h2 + p {
+			margin-bottom: var(--space-md);
+			}
+		}
+		.cta {
+			display: flex;
+			flex-direction: column;
+			margin-top: var(--space-md);
+			margin-bottom: var(--space-md);
+			align-items: center;
+			gap: var(--space-md);
+		}
+		@media screen and (min-width: 950px) {
+			.main-container {
+			display: flex;
+			gap: var(--space-md);
+		} 
+		}
+		
+	}
+</style>
