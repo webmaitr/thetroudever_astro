@@ -1,24 +1,36 @@
 ---
 
 import BaseLayout from '../layouts/BaseLayout.astro';
-
+import Missions from '../components/Missions.astro';
+import LearningByDoing from '../components/LearningByDoing.astro';
 
 ---
 
-<BaseLayout title="Accueil">
+<BaseLayout title="Accueil" description="La page d'accueil du site de la SASU à mission The trou de ver. Aperçu de la mission et des services web, learning et impact social.">
 	<div class="hero">
-		<h1>Demandez-moi de changer le monde</h1>
+		<div class="space">
+			<h1>Demandez-moi de changer le monde</h1>
+		</div>
 	</div>
-
-	<p>&#x26A0; Le site est actuellement en refonte &#x26A0;</p>
-
+	<LearningByDoing />
+	
+	<Missions />
+	
 	<div class="main-container">
-	<section class="mission">
-	<h2>La SASU à mission <em>The trou de ver</em></h2>
-	<p>La raison d’être de la Société The trou de ver est de « contribuer à développer des systèmes éducatifs offrant à toutes et à tous des possibilités d’apprentissage de qualité tout au long de la vie, et à donner aux apprenants les moyens d’être des citoyens du monde créatifs et responsables ». </p>
-	<p>Pour réaliser cette raison d’être, la Société se donne pour objectifs de :</p> 
-	<ol>
-		<li>
+		<section class="mission">
+	<h2>The trou de ver, SASU à mission</h2>
+	<p><em>The trou de ver</em> est une société à mission qui s'est engagée à concilier son activité économique et les objectifs sociaux et environnementaux inscrits dans ses statuts, conformément à la loi PACTE.</p>
+	<p class="encart">Être client de The trou de ver, c'est affirmer sa volonté de chercher à sortir le monde de ces crises qui n'en finissent plus.</p>
+	<p><strong>La raison d’être</strong> de la Société The trou de ver est de :</p>
+	<p class="encart-mission">« contribuer à développer des systèmes éducatifs offrant à toutes et à tous des possibilités d’apprentissage de qualité tout au long de la vie, et à donner aux apprenants les moyens d’être des citoyens du monde créatifs et responsables ». </p>
+	
+		</section>
+		<section class="objectifs">
+			<p>Pour réaliser cette raison d’être, la Société se donne pour objectifs :</p> 
+			<div class="objectifs-container">
+			<div>
+				<ol>
+					<li>
 			<h3>Pédagogie & Inclusion</h3>
 			<p>Concevoir et déployer des expériences d'apprentissage innovantes (Learning Experience Design) garantissant l'acquisition de compétences durables et l'accessibilité du savoir au plus grand nombre, sans distinction de parcours.</p>
 		</li>
@@ -30,6 +42,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 			<h3>Éthique de la Croissance</h3>
 			<p>Promouvoir et appliquer des pratiques de marketing responsable et de « growth hacking éthique », basées sur la transparence, le respect du consentement et la valeur réelle apportée à l'utilisateur.</p>
 		</li>
+				</ol>
+			</div>
+			<div>
+				<ol start="4">
+		
 		<li>
 			<h3>Accompagnement à la Transformation</h3>
 			<p>Guider ses clients et partenaires dans l'intégration de la responsabilité sociétale et de la mission éducative au cœur de leur modèle économique.</p>
@@ -43,39 +60,164 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 			<p>Contribuer activement au financement et au développement de l’association Agropunk, afin de soutenir ses actions en faveur de la génération de solutions et la mise en œuvre de solutions pour construire le développement durable en s’appuyant sur la construction de systèmes alimentaires durables.</p>
 		</li>
 	</ol>
-</section>
-<section class="cta">
-	<p>Être client de The trou de ver, c'est affirmer sa volonté de sortir le monde de ces crises qui n'en finissent plus.</p>
-	<a class="button-primary" href="https://buy.stripe.com/3cI8wO4X4bhyeJs7X4bwk00" target="_blank">Soutenir le projet &#8599;</a>
-</section>
-</div>
+			</div></div>
+			
+		</section>
+		
+	
+	
+
+	</div><section class="services" id="services">
+			<div class="title-and-arrow">
+				<h2>Nos services </h2>
+				<a href="#top">top &uarr;</a>
+			</div>
+			
+			<p>The trou de ver allie le web, la pédagogie et l’impact pour toucher vos équipes et vos clients en profondeur — et transformer l’émotion en engagement durable. </p>
+			<div class="services-galery">
+			<article>
+				<h3>Conception web et expérience utilisateur</h3>
+			</article>
+			<article>
+				<h3>Intégration web et accessibilité (RGAA)</h3>
+			</article>
+			<article>
+				<h3>Stratégie de contenu et optimisation SEO</h3>
+			</article>
+			<article>
+				<h3>Stratégie de marque à impact positif</h3>
+			</article>
+			<article>
+				<h3>Stratégie marketing digital et e-commerce</h3>
+			</article>
+			<article>
+				<h3>Conception pédagogique et formation multimodale</h3>
+			</article>
+			<article>
+				<h3>Conception d'expériences d'apprentissage</h3>
+			</article>
+			<article>
+				<h3>Facilitation en intelligence collective</h3>
+			</article>
+			<article>
+				<h3>Stratégie RSE et communication responsable</h3>
+			</article>
+		</div>
+		</section>
+
 </BaseLayout>
 
 <style>
 	@layer page {
 		
+		.hero {
+			min-height: 300px;
+			height: 25vw;
+			background-image: url(../assets/backgroundTroudever.webp);
+			border-top: 5px solid var(--color-contrast);
+			margin-top: -5px;
+			background-size: cover;
+			background-position: center;
+			background-color: var(--color-bg-space);
+			.space {
+				h1 {
+				margin: 0;
+				padding: var(--space-sm);
+				font-size: clamp(1.2em, 5vw, 2em);
+				color: white;
+				}
+			}
+		}
 		.hero + p {
 			text-align: center;
 		}
+		
+		section {
+			margin: 0 var(--space-sm);
+		}
 		.mission {
+			h2 {
+				margin-top: 0.5em;
+			}
 			h2 + p {
 			margin-bottom: var(--space-md);
 			}
+			.encart {
+				margin:  var(--space-sm);
+				padding: var(--space-sm);
+				border-radius: var(--radius-md);
+				background-color: var(--color-space);
+				color: var(--color-bg-canvas);
+			}
+			.encart-mission {
+				border: 2px solid var(--color-space);
+				border-radius: var(--radius-md);
+				padding: var(--space-xs);
+				margin:  var(--space-sm);
+			}
+		}	
+		.objectifs {
+			margin-top: var(--space-lg);
+			.objectifs-container {
+				display: flex;
+				flex-direction: column;
+			}
 		}
-		.cta {
-			display: flex;
-			flex-direction: column;
-			margin-top: var(--space-md);
-			margin-bottom: var(--space-md);
-			align-items: center;
-			gap: var(--space-md);
+		.services {
+				.title-and-arrow {
+				display: flex;
+				justify-content: space-between;
+				max-width: 770px;
+				margin-top: 1.5em;
+				margin-bottom: 0.5em; 
+				h2 {
+					margin: 0;
+				}
+				a {
+					display: block;
+					text-decoration: none;
+					margin-right: var(--space-lg);
+				}
+			}
+			.services-galery {
+				display: flex;
+				flex-wrap: wrap;
+				gap: var(--space-sm);
+				margin-bottom: var(--space-2xl);
+				article {
+		
+					h3 {
+						border: 1px solid var(--color-text-primary);
+						border-radius: var(--radius-sm);
+						padding: var(--space-xs);
+						font-size: clamp(0.8em, 3.5vw, 1.2em);
+						width:fit-content;
+					}
+				}
+			}
 		}
 		@media screen and (min-width: 950px) {
 			.main-container {
 			display: flex;
 			gap: var(--space-md);
 		} 
+		.services {
+			.services-galery {
+				flex-direction: row;
+				flex-wrap: wrap;
+				justify-content: space-around;
+				gap: var(--space-lg);
+			}
 		}
-		
+		}
+		@media screen and (min-width: 1200px) {
+			.objectifs {
+				.objectifs-container {
+					flex-direction: row;
+					gap: var(--space-sm);
+			}
+			}
+			
+		}
 	}
 </style>

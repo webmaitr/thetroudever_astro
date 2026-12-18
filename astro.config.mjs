@@ -26,5 +26,22 @@ export default defineConfig({
 				],
 			},
 		},
+		{
+			provider: fontProviders.local(),
+			name: 'Space Grotesk',
+			cssVariable: '--font-space-grotesk',
+			fallbacks: ['system-ui', '-apple-system', 'BlinkMacSystemFont', "Segoe UI", 'Roboto', 'sans-serif'],
+			options: {
+				variants: [
+					{
+						src: ['./src/assets/fonts/SpaceGrotesk[wght].woff2'],
+						weight: '300 700',
+						style: 'normal',
+						display: 'swap',
+					},
+				],
+			},
+		},
 	],
+	site: 'https://thetroudever.com'
 });

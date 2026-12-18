@@ -4,11 +4,17 @@
   /* Couleurs sémantiques : Thème Clair (ratios > 7:1 pour le texte) */
   --color-bg-canvas: #ffffff;     /*fond global*/
   --color-bg-surface: #f4f4f6;    /*îlots de contenu*/
-  --color-text-primary: #121214;   /* Contraste ~17:1 */
+  --color-text-primary: #121421;   /* Contraste ~17:1 */
   --color-text-muted: #4b525d;     /* Contraste ~7.2:1 */
   --color-border: #71767f;         /* Contraste UI > 3:1 */
   --color-link: #004fb0;           /* Contraste > 7:1 */
   --color-link-visited: #5c189a;
+  --color-shadow: #151826;
+  --color-space: #222c40;
+
+  /* Contrast */
+  --color-contrast: #ffa600;
+  --color-contrast-hover: #ff6600;
 
   /* Alertes */
   --color-error: #b30000;
@@ -58,6 +64,8 @@
     --color-link: #66b3ff;
     --color-link-visited: #d2a8ff;
     --focus-ring-color: #ffbf47; /* Jaune haute visibilité sur fond sombre */
+    --color-shadow: #1e2025;
+    --color-space: #e3d2d1;
   }
 }
 

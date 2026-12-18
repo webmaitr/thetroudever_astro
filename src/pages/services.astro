@@ -1,29 +1,70 @@
 ---
 
 import BaseLayout from '../layouts/BaseLayout.astro';
-
+import Missions from '../components/Missions.astro';
 
 ---
 
 <BaseLayout title="Services">
 	<h1>Services web & learning & impact social</h1>
-
-	<h2>The trou de ver vous propose</h2>
+<div class="missions-container">
+	<Missions />
+</div>
+	<section class="leplus-lemoins">
+	<hgroup>
+		<h2>Qui peut le plus peut le moins</h2>
+		<p>Qui maîtrise la complexité de l'inclusion maîtrise l'excellence commerciale.</p>
+	</hgroup>
+<p>The trou de ver est une société à mission, avec un engagement social particulièrement fort et intense.</p>
+<p>Si vous chercher un partenaire pour le développement d'une stratégie RSE originale et efficace, nous sommes le candidat idéal.</p>
+	<p>Mais pourquoi choisir une société à mission éducative s'il s'agit pour vous de fortifier vos activités commerciales ?</p>
+<p>Parce que l'inclusion et tout particulièrement l'éducation inclusive ne tolèrent aucune approximation.</p>
+<p>Là où un webmastering classique se contente de « faire fonctionner » un site pour la majorité, nous nous efforçons - par nature -  à éliminer 100 % des barrières techniques, éditoriales et ergonomiques. Résultat pour votre entreprise : un site plus rapide, mieux classé sur Google, plus rassurant et capable de transformer chaque visiteur en client.</p>
+<p>Là où un plan marketing classique se contente de trouver le bon message pour attirer l'attention de vos cibles, nous nous adressons - par nature - à leur besoin fondamental de clarté et de sens. Guidés par le Learning Experience Design (LXD) inclusif, nous ne cherchons pas seulement à capter un clic, mais à bâtir une compréhension immédiate et une confiance durable.</p>
+</section>
+<section class="casquettes">
+	<h2>Les missions transverses de The trou de ver</h2>
+	<p>Tout dans <em>The trou de ver</em> est un mélange pionnier de technologie, de pédagogie et d'imagination poétique.</p>
+	<p>Les missions classiques de l'<strong>EdTech</strong> et du <strong>marketing</strong> se transforment irrésistiblement en planifications de voyages interdimensionnels, qui dévoilent des chemins jusqu'alors invisibles.</p>
 	<ul role="list">
 		<li>
-			<a href="/webmaster"> Webmaster - Pilote de trou de ver</a>
+			<a href="/webmaster">Le Webmaster</a> devient <strong>Pilote de trou de ver</strong>.
 		</li>
 		<li>
-			<a href="/webdesigner"> Web Designer - Agenceur de fluidité</a>
+			<a href="/Le webdesigner"> Web Designer</a> devient <strong>Agenceur de fluidité</strong>.
 		</li>
 		<li>
-			<a href="/lxdesigner"> LX Designer - Accélérateur de synaptogénèse</a>
+			<a href="/lxdesigner">Le LX Designer</a> devient <strong>Accélérateur de synaptogénèse</strong>
+			.
 		</li>
 		<li>
-			<a href="/facilitateur"> Facilitateur - Plieur de complexité</a>
+			<a href="/facilitateur">Le Facilitateur</a> devient <strong>Plieur de complexité</strong>.
 		</li>
 		<li>
-			<a href="/brandmanager"> Digital Brand Manager - Propulseur de récit à impact</a>
+			<a href="/brandmanager">Le Digital Brand Manager</a> devient <strong>Propulseur de récit à impact</strong>.
 		</li>
 	</ul>
+</section>
+	
 </BaseLayout>
+
+<style>
+	@layer page {
+		.missions-container {
+			--display-subtitle: none;
+		}
+		
+		.leplus-lemoins {
+			padding: 0 var(--space-xs);
+			hgroup {
+				margin-bottom: var(--space-lg);
+			}
+		}
+		.casquettes {
+			padding: 0 var(--space-xs);
+			li {
+				margin: var(--space-md);
+			}
+		}
+	}
+</style>

@@ -1,43 +1,97 @@
 ---
+import CookieConsent from '../components/CookieConsent.astro';
 import { Font } from 'astro:assets';
-import '../styles/global.css'
-import Header from '../components/Header.astro'
-import Footer from '../components/Footer.astro'
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../mycelium/Footer.astro';
+import SchemaOrg from '../mycelium/SchemaOrg.astro';
+import type { SITES_REGISTRY } from '../mycelium/registry';
 
 interface Props {
 	title: string;
-	description?: string;
+	description: string;
+	canonical?: string;
+  schemaType?: 'WebPage' | 'Article';
+  publishedDate?: string;
+  author?: { name: string; slug: string; linkedin?: string };
+  courseOffer?: { standardPrice: number; solidarityCondition?: string };
 }
 
-const {title, description} = Astro.props
+const GA_MEASUREMENT_ID = 'GTM-MXWJ3RZP';
+const SITE_KEY: keyof typeof SITES_REGISTRY = 'thetroudever';
+
+const {
+  title,
+  description,
+  canonical,
+  schemaType,
+  publishedDate,
+  author,
+  courseOffer
+} = Astro.props;
+
+const canonicalURL = canonical || new URL(Astro.url.pathname, Astro.site).toString();
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
-		<script async src="https://www.googletagmanager.com/gtm.js?id=G-HGG3L8RLGG"></script>
-<script>
+		<!-- 1. Bibliothèque GA4 (bloquée tant que 'analytics' n'est pas accepté) -->
+		<script is:inline type="text/plain" data-category="analytics" async src=`https://www.googletagmanager.com/gtm.js?id=${GA_MEASUREMENT_ID}`></script>
+		<!-- 2. Initialisation GA4 (bloquée tant que 'analytics' n'est pas accepté) -->
+<script is:inline type="text/plain" data-category="analytics" define:vars={{ GA_MEASUREMENT_ID }}>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+
+	// send_page_view est géré proprement ci-dessous pour supporter les View Transitions
+      gtag('config', GA_MEASUREMENT_ID, {
+        send_page_view: false,
+      });
+
+      // Envoie la vue de page initiale et à chaque navigation Astro (View Transitions)
+      function trackPageView() {
+        gtag('event', 'page_view', {
+          page_title: document.title,
+          page_location: window.location.href,
+          page_path: window.location.pathname,
+        });
+      }
+
+      trackPageView();
+      document.addEventListener('astro:page-load', trackPageView);
 </script>
 		<meta charset="utf-8" />
 		<style is:inline>
 			@layer reset, tokens, base, prose, components, page, utilities;
 		</style>
 		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/monfavicon.svg" />
-		<link rel="icon" href="/favicon.ico" sizes="32x32"/>
+		<link rel="icon" type="image/svg+xml" href="/infinite_point_logo_300_svg.svg" />
+		<link rel="icon" href="/infinite_favicon.ico" sizes="32x32"/>
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 		<Font cssVariable='--font-atk-hyper' preload />
+		<Font cssVariable="--font-space-grotesk" preload />
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonicalURL} />
+
+		<SchemaOrg
+			siteKey={SITE_KEY}
+			title={title}
+			description={description}
+      type={schemaType}
+      publishedDate={publishedDate}
+      author={author}
+      courseOffer={courseOffer}
+    />
 	</head>
 	<body>
 		<Header />
 		<main>
 		<slot />
 	</main>
-		<Footer />
+		<Footer siteKey={SITE_KEY}/>
+		<CookieConsent />
 	</body>
 </html>
 

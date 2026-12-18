@@ -2,7 +2,7 @@
 export const site = 
   {title: 'The trou de ver',
     url: 'https://thetroudever.com',
-    slogan: 'Web & learning & impact social',
+    slogan: 'The trou de ver, le raccourci vers les futurs souhaitables',
     editeur: 'The trou de ver',
     formeJuridique: 'Société par actions simplifiée unipersonnelle',
     juridic : 'SASU',
